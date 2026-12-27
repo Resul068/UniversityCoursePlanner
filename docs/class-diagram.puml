@@ -1,0 +1,81 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Course {
+    - code : String
+    - name : String
+    + Course(code : String, name : String)
+    + getCode() : String
+    + getName() : String
+    + toString() : String
+}
+
+class PrerequisiteGraph {
+    - vertices : ArrayList<String>
+    - edges : Set<Edge>
+    + addCourse(code : String) : void
+    + removeCourse(code : String) : boolean
+    + addPrerequisite(prerequisite : String, course : String) : boolean
+    + removePrerequisite(prerequisite : String, course : String) : boolean
+    + getPrerequisites(course : String) : ArrayList<String>
+    + getCourseCodes() : ArrayList<String>
+    + toDigraph() : Digraph
+    + getCourseCode(vertex : int) : String
+    + getVertex(code : String) : int
+}
+
+class CoursePlanner {
+    - courses : HashST<String, Course>
+    - graph : PrerequisiteGraph
+    + addCourse(course : Course) : boolean
+    + removeCourse(code : String) : boolean
+    + findCourse(code : String) : Course
+    + addPrerequisite(prerequisite : String, course : String) : boolean
+    + removePrerequisite(prerequisite : String, course : String) : boolean
+    + getPrerequisites(course : String) : ArrayList<String>
+    + getEligibleCourses(completed : Set<String>) : ArrayList<Course>
+    + getCourseCount() : int
+    + getGraph() : PrerequisiteGraph
+    + displayCourses() : void
+}
+
+class CourseAlgorithms {
+    {static} + findCycle(graph : PrerequisiteGraph) : List<String>
+    {static} + dfsTopologicalSort(graph : PrerequisiteGraph) : List<String>
+    {static} + kahnTopologicalSort(graph : PrerequisiteGraph) : List<String>
+}
+
+class ConsoleMenu {
+    - planner : CoursePlanner
+    - scanner : Scanner
+    + ConsoleMenu(planner : CoursePlanner)
+    + run() : void
+}
+
+class DatasetGenerator {
+    {static} + createPlanner() : CoursePlanner
+    {static} + main(args : String[]) : void
+}
+
+class Main {
+    {static} + main(args : String[]) : void
+}
+
+class PlannerTests
+class PerformanceBenchmark
+
+CoursePlanner "1" *-- "1" PrerequisiteGraph
+CoursePlanner "1" o-- "0..*" Course
+ConsoleMenu --> CoursePlanner
+ConsoleMenu ..> CourseAlgorithms
+CourseAlgorithms ..> PrerequisiteGraph
+DatasetGenerator ..> CoursePlanner
+DatasetGenerator ..> Course
+Main ..> DatasetGenerator
+Main ..> ConsoleMenu
+PlannerTests ..> CoursePlanner
+PlannerTests ..> CourseAlgorithms
+PerformanceBenchmark ..> CoursePlanner
+PerformanceBenchmark ..> CourseAlgorithms
+
+@enduml
